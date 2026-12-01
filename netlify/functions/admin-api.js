@@ -2,10 +2,6 @@ const crypto = require("node:crypto");
 
 const ALLOWED_FILES = new Set([
   "index.html",
-  "website-development.html",
-  "website-maintenance.html",
-  "security-systems.html",
-  "ai-automation.html",
   "pricing.json", "services.html", "work.html", "contact.html", "about.html", "faq.html"
 ]);
 
