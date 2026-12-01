@@ -45,7 +45,8 @@ function verifyPassword(password) {
 async function github(path, method = "GET", content, sha) {
   const token = process.env.CREO_GITHUB_TOKEN;
   if (!token) throw new Error("The server is missing CREO_GITHUB_TOKEN.");
-  const branch = process.env.CONTENT_BRANCH || process.env.BRANCH || "main";\n  const url = "https://api.github.com/repos/kinaronana/creo-technologies/contents/" + encodeURIComponent(path).replace(/%2F/g, "/") + (method === "GET" ? "?ref=" + encodeURIComponent(branch) : "");
+  const branch = process.env.CONTENT_BRANCH || process.env.BRANCH || "main";
+  const url = "https://api.github.com/repos/kinaronana/creo-technologies/contents/" + encodeURIComponent(path).replace(/%2F/g, "/") + (method === "GET" ? "?ref=" + encodeURIComponent(branch) : "");
   const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
   const options = { method, headers };
   if (method === "PUT") {
