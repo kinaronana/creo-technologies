@@ -6,7 +6,7 @@ const ALLOWED_FILES = new Set([
   "website-maintenance.html",
   "security-systems.html",
   "ai-automation.html",
-  "pricing.json"
+  "pricing.json", "services.html", "work.html", "contact.html", "about.html", "faq.html"
 ]);
 
 function response(statusCode, body, headers = {}) {
