@@ -96,8 +96,7 @@ exports.handler = async (event) => {
       if (path === "pricing.json") {
         let parsed;
         try { parsed = JSON.parse(body.content); } catch (_) { return response(400, { error: "Pricing data must be valid JSON." }); }
-        const keys = ["website-development", "website-maintenance", "security-systems", "ai-automation"];
-        if (!parsed.services || keys.some(k => !parsed.services[k] || typeof parsed.services[k] !== "object")) return response(400, { error: "Pricing data is incomplete." });
+        if (!Array.isArray(parsed.groups) || !parsed.groups.length || parsed.groups.some(g => !Array.isArray(g.cards))) return response(400, { error: "Pricing data must contain service groups and cards." });
       }
       const saved = await github(path, "PUT", body.content, body.sha);
       return response(200, { ok: true, sha: saved.content.sha });
