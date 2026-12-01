@@ -1,28 +1,22 @@
 {
-  "services": {
-    "website-development": {
-      "amount": "",
-      "currency": "KES",
-      "billing": "",
-      "note": "Contact us for pricing"
-    },
-    "website-maintenance": {
-      "amount": "",
-      "currency": "KES",
-      "billing": "",
-      "note": "Contact us for pricing"
-    },
-    "security-systems": {
-      "amount": "",
-      "currency": "KES",
-      "billing": "",
-      "note": "Contact us for pricing"
-    },
-    "ai-automation": {
-      "amount": "",
-      "currency": "KES",
-      "billing": "",
-      "note": "Contact us for pricing"
-    }
-  }
+  "offer":{"label":"Special offer","title":"Website package","amount":"8500","currency":"KES","note":"KES 8,500 special offer shown on the MikeLabs contact page."},
+  "groups":[
+    {"id":"build","name":"Build — Web & Cloud","intro":"Websites, web applications, dashboards, APIs, cloud architecture and infrastructure engineered from the ground up.","cards":[
+      {"id":"web-systems","title":"Web & Systems","description":"Business websites, web applications, ecommerce, school management, booking systems, dashboards, admin systems, custom databases, APIs and backend systems.","price":"","currency":"KES","priceNote":"Custom quote"},
+      {"id":"cloud-architecture","title":"Cloud & Architecture","description":"AWS deployments, cloud migration, infrastructure setup, Docker deployments, server architecture, production deployment and cost optimization.","price":"","currency":"KES","priceNote":"Custom quote"}
+    ]},
+    {"id":"ai","name":"AI — Agents, LLMs & Automation","intro":"AI agents, LLM integrations, RAG systems, workflow automation and AI infrastructure. From custom copilots to self-hosted private AI environments.","cards":[
+      {"id":"ai-agents","title":"AI Agents","description":"Custom AI agents, OpenClaw deployments, Hermes-style agent systems, multi-agent workflows, AI assistants, agent monitoring and automation.","price":"","currency":"KES","priceNote":"Custom quote"},
+      {"id":"llm-systems","title":"LLM Systems","description":"OpenAI integrations, LLM APIs, local/self-hosted LLMs, RAG and knowledge bases, document intelligence, chat interfaces and custom business copilots.","price":"","currency":"KES","priceNote":"Custom quote"},
+      {"id":"ai-automation","title":"AI Automation","description":"n8n workflows, AI-powered business automation, email automation, social/content automation, customer-support automation, data extraction and automated reporting.","price":"","currency":"KES","priceNote":"Custom quote"},
+      {"id":"ai-infrastructure","title":"AI Infrastructure","description":"AI server setup, model deployment, GPU infrastructure, Dockerized AI services, AI API infrastructure, monitoring and private AI environments.","price":"","currency":"KES","priceNote":"Custom quote"}
+    ]},
+    {"id":"secure","name":"Secure — Cybersecurity & Testing","intro":"Authorized security assessments, penetration testing, red team engagements, cloud security, system hardening and ongoing protection. All testing is authorized and conducted with written approval.","cards":[
+      {"id":"security-assessment","title":"Security Assessment","description":"Website security reviews, API security reviews, vulnerability assessments, configuration reviews and security posture assessments.","price":"","currency":"KES","priceNote":"Custom quote"},
+      {"id":"penetration-testing","title":"Penetration Testing","description":"Authorized web application testing, API penetration testing, infrastructure testing, network testing and cloud penetration testing.","price":"","currency":"KES","priceNote":"Custom quote"},
+      {"id":"red-team","title":"Red Team","description":"Authorized attack-simulation exercises, external attack-surface testing, privilege-escalation testing and detection/response testing.","price":"","currency":"KES","priceNote":"Custom quote"},
+      {"id":"cloud-security","title":"Cloud Security","description":"AWS security reviews, IAM reviews, cloud configuration reviews, network security, secrets management, storage security and infrastructure hardening.","price":"","currency":"KES","priceNote":"Custom quote"},
+      {"id":"security-hardening","title":"Security Hardening","description":"Linux/server hardening, web server hardening, Docker security, cloud hardening and authentication/security improvements.","price":"","currency":"KES","priceNote":"Custom quote"}
+    ]}
+  ]
 }

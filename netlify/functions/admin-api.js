@@ -2,11 +2,7 @@ const crypto = require("node:crypto");
 
 const ALLOWED_FILES = new Set([
   "index.html",
-  "website-development.html",
-  "website-maintenance.html",
-  "security-systems.html",
-  "ai-automation.html",
-  "pricing.json"
+  "pricing.json", "services.html", "work.html", "contact.html", "about.html", "faq.html"
 ]);
 
 function response(statusCode, body, headers = {}) {
@@ -45,12 +41,13 @@ function verifyPassword(password) {
 async function github(path, method = "GET", content, sha) {
   const token = process.env.CREO_GITHUB_TOKEN;
   if (!token) throw new Error("The server is missing CREO_GITHUB_TOKEN.");
-  const url = "https://api.github.com/repos/kinaronana/creo-technologies/contents/" + encodeURIComponent(path).replace(/%2F/g, "/");
+  const branch = process.env.CONTENT_BRANCH || process.env.BRANCH || "main";
+  const url = "https://api.github.com/repos/kinaronana/creo-technologies/contents/" + encodeURIComponent(path).replace(/%2F/g, "/") + (method === "GET" ? "?ref=" + encodeURIComponent(branch) : "");
   const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
   const options = { method, headers };
   if (method === "PUT") {
     headers["Content-Type"] = "application/json";
-    options.body = JSON.stringify({ message: "Update " + path + " via Creo admin", content: Buffer.from(content, "utf8").toString("base64"), sha, branch: "main" });
+    options.body = JSON.stringify({ message: "Update " + path + " via Creo admin", content: Buffer.from(content, "utf8").toString("base64"), sha, branch });
   }
   const r = await fetch(url, options);
   const data = await r.json();
@@ -96,8 +93,7 @@ exports.handler = async (event) => {
       if (path === "pricing.json") {
         let parsed;
         try { parsed = JSON.parse(body.content); } catch (_) { return response(400, { error: "Pricing data must be valid JSON." }); }
-        const keys = ["website-development", "website-maintenance", "security-systems", "ai-automation"];
-        if (!parsed.services || keys.some(k => !parsed.services[k] || typeof parsed.services[k] !== "object")) return response(400, { error: "Pricing data is incomplete." });
+        if (!Array.isArray(parsed.groups) || !parsed.groups.length || parsed.groups.some(g => !Array.isArray(g.cards))) return response(400, { error: "Pricing data must contain service groups and cards." });
       }
       const saved = await github(path, "PUT", body.content, body.sha);
       return response(200, { ok: true, sha: saved.content.sha });
