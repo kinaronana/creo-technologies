@@ -68,7 +68,8 @@ async function githubUpload(path, base64) {
   if (!r.ok) throw new Error(data.message || "Image upload failed.");
   return data;
 }
-\nexports.handler = async (event) => {
+
+exports.handler = async (event) => {
   if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers: { "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS" }, body: "" };
   if (event.httpMethod !== "POST") return response(405, { error: "Method not allowed." });
   let body;
@@ -99,7 +100,7 @@ async function githubUpload(path, base64) {
       const mimeType = String(body.mimeType || "");
       const base64 = String(body.content || "");
       const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" };
-      if (!extensions[mimeType] || !new RegExp("^about-[0-9]+\\\\." + extensions[mimeType] + "$").test(filename)) return response(400, { error: "Invalid image type or filename." });
+      if (!extensions[mimeType] || !new RegExp("^about-[0-9]+\\." + extensions[mimeType] + "$").test(filename)) return response(400, { error: "Invalid image type or filename." });
       if (!/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) return response(400, { error: "Invalid image data." });
       const bytes = Buffer.from(base64, "base64");
       if (!bytes.length || bytes.length > 5 * 1024 * 1024) return response(413, { error: "The image must be 5 MB or smaller." });
