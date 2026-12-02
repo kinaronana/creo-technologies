@@ -1,0 +1,28 @@
+{
+  "home": {
+    "eyebrow": "CHARISI LABS · DIGITAL ENGINEERING",
+    "titleStart": "BUILD.",
+    "titleAccent": "AI.",
+    "titleEnd": "SECURE.",
+    "description": "We build digital experiences, intelligent systems and practical security solutions that help businesses move forward.",
+    "button": "Start a project ↗",
+    "buildTitle": "Web & Systems",
+    "buildDescription": "Business websites, web applications, ecommerce, school management, booking systems, dashboards, APIs and cloud architecture.",
+    "aiTitle": "Intelligent Systems",
+    "aiDescription": "AI agents, LLM integrations, RAG systems and workflows that reduce repetitive work.",
+    "secureTitle": "Cybersecurity",
+    "secureDescription": "Authorized security assessments, penetration testing, cloud security and hardening.",
+    "proofTitleStart": "Built with purpose.",
+    "proofTitleAccent": "Made to work.",
+    "proofDescription": "Real projects across web, AI and automation—built around practical business needs."
+  },
+  "about": {
+    "eyebrow": "ABOUT CHARISI LABS",
+    "titleStart": "Technology built around",
+    "titleAccent": "your business.",
+    "intro": "Charisi Labs helps businesses strengthen their digital presence, improve the way work gets done and protect the systems they rely on.",
+    "detail": "Our work spans web and systems development, cloud architecture, AI agents and automation, and authorized cybersecurity assessments. We focus on clear communication, practical solutions and technology that serves a real purpose.",
+    "button": "Start a conversation ↗",
+    "image": ""
+  }
+}
