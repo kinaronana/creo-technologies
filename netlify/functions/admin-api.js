@@ -2,7 +2,7 @@ const crypto = require("node:crypto");
 
 const ALLOWED_FILES = new Set([
   "index.html",
-  "pricing.json", "services.html", "work.html", "contact.html", "about.html", "faq.html"
+  "pricing.json", "site-content.json", "services.html", "work.html", "contact.html", "about.html", "faq.html"
 ]);
 
 function response(statusCode, body, headers = {}) {
@@ -54,6 +54,21 @@ async function github(path, method = "GET", content, sha) {
   if (!r.ok) throw new Error(data.message || "GitHub request failed.");
   return data;
 }
+async function githubUpload(path, base64) {
+  const token = process.env.CREO_GITHUB_TOKEN;
+  if (!token) throw new Error("The server is missing CREO_GITHUB_TOKEN.");
+  const branch = process.env.CONTENT_BRANCH || process.env.BRANCH || "main";
+  const url = "https://api.github.com/repos/kinaronana/creo-technologies/contents/" + encodeURIComponent(path).replace(/%2F/g, "/");
+  const r = await fetch(url, {
+    method: "PUT",
+    headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "Upload About image via Charisi Labs admin", content: base64, branch })
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.message || "Image upload failed.");
+  return data;
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers: { "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS" }, body: "" };
   if (event.httpMethod !== "POST") return response(405, { error: "Method not allowed." });
@@ -80,6 +95,18 @@ exports.handler = async (event) => {
   if (!validSession(event)) return response(401, { error: "Your session has expired. Please sign in again." });
 
   try {
+    if (body.action === "upload-image") {
+      const filename = String(body.filename || "");
+      const mimeType = String(body.mimeType || "");
+      const base64 = String(body.content || "");
+      const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" };
+      if (!extensions[mimeType] || !new RegExp("^about-[0-9]+\\." + extensions[mimeType] + "$").test(filename)) return response(400, { error: "Invalid image type or filename." });
+      if (!/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) return response(400, { error: "Invalid image data." });
+      const bytes = Buffer.from(base64, "base64");
+      if (!bytes.length || bytes.length > 5 * 1024 * 1024) return response(413, { error: "The image must be 5 MB or smaller." });
+      const saved = await githubUpload("images/" + filename, base64);
+      return response(200, { ok: true, path: saved.content.path });
+    }
     if (body.action === "get") {
       const path = String(body.path || "");
       if (!ALLOWED_FILES.has(path)) return response(400, { error: "That file cannot be accessed." });
