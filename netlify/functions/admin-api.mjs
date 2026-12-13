@@ -1,4 +1,4 @@
-const crypto = require("node:crypto");
+import crypto from "node:crypto";
 
 async function adminStore() {
   const { getStore } = await import("@netlify/blobs");
@@ -15,11 +15,10 @@ const ALLOWED_FILES = new Set([
 ]);
 
 function response(statusCode, body, headers = {}) {
-  return {
-    statusCode,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...headers },
-    body: JSON.stringify(body)
-  };
+  return new Response(JSON.stringify(body), {
+    status: statusCode,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...headers }
+  });
 }
 function cookieValue(event, name) {
   const raw = event.headers.cookie || event.headers.Cookie || "";
@@ -79,11 +78,16 @@ async function githubUpload(path, base64) {
   return data;
 }
 
-exports.handler = async (event) => {
-  if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers: { "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS" }, body: "" };
-  if (event.httpMethod !== "POST") return response(405, { error: "Method not allowed." });
+export default async (request, context) => {
+  // Functions v2 supplies invocation context for Netlify Blobs.
+  const event = {
+    httpMethod: request.method,
+    headers: Object.fromEntries(request.headers.entries())
+  };
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS" } });
+  if (request.method !== "POST") return response(405, { error: "Method not allowed." });
   let body;
-  try { body = JSON.parse(event.body || "{}"); } catch (_) { return response(400, { error: "Invalid request." }); }
+  try { body = await request.json(); } catch (_) { return response(400, { error: "Invalid request." }); }
 
   if (body.action === "register") {
     const username = String(body.username || "").trim();
