@@ -40,17 +40,9 @@
           "id": "ai-business-solutions",
           "title": "AI Business Solutions",
           "description": "Custom AI solutions designed around business operations, customer engagement, internal processes and productivity needs.",
-          "price": "",
+          "price": "20000",
           "currency": "KES",
-          "priceNote": "Custom quote"
-        },
-        {
-          "id": "llm-rag-system",
-          "title": "LLM / RAG System",
-          "description": "Build language-model applications that use your own documents and knowledge sources to provide context-aware answers and information retrieval.",
-          "price": "",
-          "currency": "KES",
-          "priceNote": "Custom quote"
+          "priceNote": ""
         },
         {
           "id": "private-ai",
