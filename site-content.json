@@ -1,10 +1,7 @@
 {
   "home": {
     "eyebrow": "CHARISI LABS · DIGITAL ENGINEERING",
-    "titleStart": "IMAGINE.",
-    "titleAccent": "BUILD.",
-    "titleEnd": "TRANSFORM.",
-    "description": "We imagine intelligent possibilities, build powerful digital experiences and transform businesses with secure, practical technology.",
+    "description": "Here at Charisi Labs, we imagine intelligent possibilities, build powerful digital experiences and transform businesses with secure, practical technology, without breaking the bank.",
     "button": "Start a project ↗",
     "buildTitle": "Web/Apps",
     "buildDescription": "Starter and business websites, ecommerce platforms, admin systems, dashboards and custom web applications built around your needs.",
@@ -14,7 +11,8 @@
     "secureDescription": "Authorised web and infrastructure security reviews, penetration testing, red-team engagements and server hardening to strengthen your technology.",
     "proofTitleStart": "Built with purpose.",
     "proofTitleAccent": "Made to work.",
-    "proofDescription": "Real projects across web, AI and automation—built around practical business needs."
+    "proofDescription": "Real projects across web, AI and automation—built around practical business needs.",
+    "title": "Karibu Charisi!"
   },
   "about": {
     "eyebrow": "ABOUT CHARISI LABS",
