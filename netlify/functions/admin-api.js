@@ -42,7 +42,6 @@ async function validSession(event) {
   } catch (_) { return false; }
 }
 function verifyPassword(password, stored = process.env.ADMIN_PASSWORD_HASH || "") {
-  const stored = process.env.ADMIN_PASSWORD_HASH || "";
   const [salt, hash] = stored.split(":");
   if (!salt || !hash || !/^[a-f0-9]{32,}$/.test(salt) || !/^[a-f0-9]{64,}$/.test(hash)) return false;
   const actual = crypto.scryptSync(password, salt, hash.length / 2);
