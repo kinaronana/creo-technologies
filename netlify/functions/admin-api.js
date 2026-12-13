@@ -41,7 +41,7 @@ async function validSession(event) {
     return data.exp > Date.now() && !!activeUsername && data.user === activeUsername;
   } catch (_) { return false; }
 }
-function verifyPassword(password) {
+function verifyPassword(password, stored = process.env.ADMIN_PASSWORD_HASH || "") {
   const stored = process.env.ADMIN_PASSWORD_HASH || "";
   const [salt, hash] = stored.split(":");
   if (!salt || !hash || !/^[a-f0-9]{32,}$/.test(salt) || !/^[a-f0-9]{64,}$/.test(hash)) return false;
@@ -86,14 +86,40 @@ exports.handler = async (event) => {
   let body;
   try { body = JSON.parse(event.body || "{}"); } catch (_) { return response(400, { error: "Invalid request." }); }
 
+  if (body.action === "register") {
+    const username = String(body.username || "").trim();
+    const password = String(body.password || "");
+    const setupToken = String(body.setupToken || "");
+    const configuredToken = process.env.ADMIN_SETUP_TOKEN || "";
+    if (!configuredToken || !process.env.ADMIN_SESSION_SECRET) return response(503, { error: "Administrator setup is not configured. Add ADMIN_SETUP_TOKEN and ADMIN_SESSION_SECRET in Netlify." });
+    const provided = Buffer.from(setupToken);
+    const expected = Buffer.from(configuredToken);
+    if (!provided.length || provided.length !== expected.length || !crypto.timingSafeEqual(provided, expected)) return response(401, { error: "The one-time setup key is incorrect." });
+    if (!/^[A-Za-z0-9._-]{3,40}$/.test(username)) return response(400, { error: "Username must be 3–40 characters and use letters, numbers, dots, underscores or hyphens." });
+    if (password.length < 12 || password.length > 256) return response(400, { error: "Password must be at least 12 characters." });
+    const store = await adminStore();
+    const existing = await store.get("account", { type: "json", consistency: "strong" });
+    if (existing) return response(409, { error: "An administrator account already exists. Registration is closed." });
+    const salt = crypto.randomBytes(16).toString("hex");
+    const hash = crypto.scryptSync(password, salt, 64).toString("hex");
+    const result = await store.setJSON("account", { username, salt, hash, createdAt: new Date().toISOString() }, { onlyIfNew: true });
+    if (!result.modified) return response(409, { error: "An administrator account has already been created. Registration is closed." });
+    return response(200, { ok: true });
+  }
+
   if (body.action === "login") {
-    if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD_HASH || !process.env.ADMIN_SESSION_SECRET) return response(503, { error: "Admin login is not configured yet. Add the required Netlify environment variables." });
+    const admin = await storedAdmin();
+    const activeUsername = admin?.username || process.env.ADMIN_USERNAME;
     const username = String(body.username || "");
     const password = String(body.password || "");
+    if (!activeUsername || !process.env.ADMIN_SESSION_SECRET || (!admin && !process.env.ADMIN_PASSWORD_HASH)) return response(503, { error: "Admin login is not configured yet. Complete one-time account setup." });
     const u = Buffer.from(username);
-    const expectedUser = Buffer.from(process.env.ADMIN_USERNAME);
+    const expectedUser = Buffer.from(activeUsername);
     const userOk = u.length === expectedUser.length && crypto.timingSafeEqual(u, expectedUser);
-    if (!userOk || !verifyPassword(password)) return response(401, { error: "Incorrect username or password." });
+    const passwordOk = admin
+      ? verifyPassword(password, admin.salt + ":" + admin.hash)
+      : verifyPassword(password, process.env.ADMIN_PASSWORD_HASH);
+    if (!userOk || !passwordOk) return response(401, { error: "Incorrect username or password." });
     const payload = Buffer.from(JSON.stringify({ user: username, exp: Date.now() + 8 * 60 * 60 * 1000 })).toString("base64url");
     const signature = crypto.createHmac("sha256", process.env.ADMIN_SESSION_SECRET).update(payload).digest("base64url");
     return response(200, { ok: true }, { "Set-Cookie": "creo_admin_session=" + payload + "." + signature + "; HttpOnly; Secure; SameSite=Strict; Path=/.netlify/functions/admin-api; Max-Age=28800" });
