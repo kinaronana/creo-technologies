@@ -9,7 +9,7 @@
   "groups": [
     {
       "id": "ai",
-      "name": "Imagine — AI & Intelligent Systems",
+      "name": "AI",
       "intro": "Imagine smarter ways to work with practical AI solutions. From AI integrations and workflow automation to infrastructure and private AI deployments. Published starting prices are shown below; larger or bespoke AI systems are quoted according to scope.",
       "cards": [
         {
@@ -64,7 +64,7 @@
     },
     {
       "id": "build",
-      "name": "Build — Websites & Digital Systems",
+      "name": "Web/Apps",
       "intro": "Build a strong digital presence and the systems your organisation needs. Choose from simple starter websites, business websites, ecommerce platforms and custom admin dashboards. Prices are starting points and may vary with features and project scope.",
       "cards": [
         {
@@ -103,16 +103,16 @@
     },
     {
       "id": "secure",
-      "name": "Transform — Cybersecurity & Infrastructure",
+      "name": "Security",
       "intro": "Transform your security posture through authorised security reviews, penetration testing, red-team engagements and server hardening. Testing is performed only with the system owner's permission. Published prices are starting points; services without a listed amount are quoted after scoping.",
       "cards": [
         {
           "id": "server-hardening",
           "title": "Server Hardening",
           "description": "Improve server security through configuration reviews, secure service settings, access controls, updates and practical hardening measures.",
-          "price": "",
+          "price": "30000",
           "currency": "KES",
-          "priceNote": "Custom quote"
+          "priceNote": ""
         },
         {
           "id": "red-team-engagement",
