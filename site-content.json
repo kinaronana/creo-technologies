@@ -12,7 +12,9 @@
     "proofTitleStart": "Built with purpose.",
     "proofTitleAccent": "Made to work.",
     "proofDescription": "Real projects across web, AI and automation—built around practical business needs.",
-    "title": "Karibu Charisi!"
+    "titleStart": "Karibu Charisi!",
+    "titleAccent": "",
+    "titleEnd": ""
   },
   "about": {
     "eyebrow": "ABOUT CHARISI LABS",
