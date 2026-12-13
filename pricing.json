@@ -1,22 +1,152 @@
 {
-  "offer":{"label":"Special offer","title":"Website package","amount":"8500","currency":"KES","note":"KES 8,500 special offer shown on the MikeLabs contact page."},
-  "groups":[
-    {"id":"build","name":"Build — Web & Cloud","intro":"Websites, web applications, dashboards, APIs, cloud architecture and infrastructure engineered from the ground up.","cards":[
-      {"id":"web-systems","title":"Web & Systems","description":"Business websites, web applications, ecommerce, school management, booking systems, dashboards, admin systems, custom databases, APIs and backend systems.","price":"","currency":"KES","priceNote":"Custom quote"},
-      {"id":"cloud-architecture","title":"Cloud & Architecture","description":"AWS deployments, cloud migration, infrastructure setup, Docker deployments, server architecture, production deployment and cost optimization.","price":"","currency":"KES","priceNote":"Custom quote"}
-    ]},
-    {"id":"ai","name":"AI — Agents, LLMs & Automation","intro":"AI agents, LLM integrations, RAG systems, workflow automation and AI infrastructure. From custom copilots to self-hosted private AI environments.","cards":[
-      {"id":"ai-agents","title":"AI Agents","description":"Custom AI agents, OpenClaw deployments, Hermes-style agent systems, multi-agent workflows, AI assistants, agent monitoring and automation.","price":"","currency":"KES","priceNote":"Custom quote"},
-      {"id":"llm-systems","title":"LLM Systems","description":"OpenAI integrations, LLM APIs, local/self-hosted LLMs, RAG and knowledge bases, document intelligence, chat interfaces and custom business copilots.","price":"","currency":"KES","priceNote":"Custom quote"},
-      {"id":"ai-automation","title":"AI Automation","description":"n8n workflows, AI-powered business automation, email automation, social/content automation, customer-support automation, data extraction and automated reporting.","price":"","currency":"KES","priceNote":"Custom quote"},
-      {"id":"ai-infrastructure","title":"AI Infrastructure","description":"AI server setup, model deployment, GPU infrastructure, Dockerized AI services, AI API infrastructure, monitoring and private AI environments.","price":"","currency":"KES","priceNote":"Custom quote"}
-    ]},
-    {"id":"secure","name":"Secure — Cybersecurity & Testing","intro":"Authorized security assessments, penetration testing, red team engagements, cloud security, system hardening and ongoing protection. All testing is authorized and conducted with written approval.","cards":[
-      {"id":"security-assessment","title":"Security Assessment","description":"Website security reviews, API security reviews, vulnerability assessments, configuration reviews and security posture assessments.","price":"","currency":"KES","priceNote":"Custom quote"},
-      {"id":"penetration-testing","title":"Penetration Testing","description":"Authorized web application testing, API penetration testing, infrastructure testing, network testing and cloud penetration testing.","price":"","currency":"KES","priceNote":"Custom quote"},
-      {"id":"red-team","title":"Red Team","description":"Authorized attack-simulation exercises, external attack-surface testing, privilege-escalation testing and detection/response testing.","price":"","currency":"KES","priceNote":"Custom quote"},
-      {"id":"cloud-security","title":"Cloud Security","description":"AWS security reviews, IAM reviews, cloud configuration reviews, network security, secrets management, storage security and infrastructure hardening.","price":"","currency":"KES","priceNote":"Custom quote"},
-      {"id":"security-hardening","title":"Security Hardening","description":"Linux/server hardening, web server hardening, Docker security, cloud hardening and authentication/security improvements.","price":"","currency":"KES","priceNote":"Custom quote"}
-    ]}
+  "offer": {
+    "label": "Starting price",
+    "title": "Starter website",
+    "amount": "8500",
+    "currency": "KES",
+    "note": "A simple starter website from KES 8,500."
+  },
+  "groups": [
+    {
+      "id": "ai",
+      "name": "Imagine — AI & Intelligent Systems",
+      "intro": "Imagine smarter ways to work with practical AI solutions. From AI integrations and workflow automation to infrastructure and private AI deployments. Published starting prices are shown below; larger or bespoke AI systems are quoted according to scope.",
+      "cards": [
+        {
+          "id": "ai-infrastructure",
+          "title": "AI Infrastructure",
+          "description": "Setup and configuration of the infrastructure needed to run AI services, including model hosting, deployment environments and supporting components.",
+          "price": "40000",
+          "currency": "KES",
+          "priceNote": ""
+        },
+        {
+          "id": "ai-workflow-automation",
+          "title": "AI Workflow Automation",
+          "description": "Automate repeatable business processes and connect tools using AI-powered workflows, task orchestration and integrations.",
+          "price": "20000",
+          "currency": "KES",
+          "priceNote": ""
+        },
+        {
+          "id": "ai-integration",
+          "title": "AI Integration",
+          "description": "Integrate AI capabilities into an existing website, application or business workflow, including API connections and practical AI features.",
+          "price": "15000",
+          "currency": "KES",
+          "priceNote": ""
+        },
+        {
+          "id": "ai-business-solutions",
+          "title": "AI Business Solutions",
+          "description": "Custom AI solutions designed around business operations, customer engagement, internal processes and productivity needs.",
+          "price": "",
+          "currency": "KES",
+          "priceNote": "Custom quote"
+        },
+        {
+          "id": "llm-rag-system",
+          "title": "LLM / RAG System",
+          "description": "Build language-model applications that use your own documents and knowledge sources to provide context-aware answers and information retrieval.",
+          "price": "",
+          "currency": "KES",
+          "priceNote": "Custom quote"
+        },
+        {
+          "id": "private-ai",
+          "title": "Self-hosted / Private AI",
+          "description": "Deploy AI models in a self-hosted or private environment for greater control over infrastructure, access and data handling.",
+          "price": "35000",
+          "currency": "KES",
+          "priceNote": ""
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Build — Websites & Digital Systems",
+      "intro": "Build a strong digital presence and the systems your organisation needs. Choose from simple starter websites, business websites, ecommerce platforms and custom admin dashboards. Prices are starting points and may vary with features and project scope.",
+      "cards": [
+        {
+          "id": "starter-website",
+          "title": "Starter Website",
+          "description": "A simple, professional website for an individual, startup or small organisation, with essential pages and contact information.",
+          "price": "8500",
+          "currency": "KES",
+          "priceNote": ""
+        },
+        {
+          "id": "business-website",
+          "title": "Business Website",
+          "description": "A polished multi-section website for a business, with service information, clear calls to action and a professional online presence.",
+          "price": "15000",
+          "currency": "KES",
+          "priceNote": ""
+        },
+        {
+          "id": "ecommerce-website",
+          "title": "Ecommerce Website",
+          "description": "An online store experience with product listings, shopping functionality and the core pages needed to sell online.",
+          "price": "20000",
+          "currency": "KES",
+          "priceNote": ""
+        },
+        {
+          "id": "admin-dashboard",
+          "title": "Admin System / Dashboard",
+          "description": "A custom administration system or dashboard to manage records, content, users, workflows and business operations.",
+          "price": "20000",
+          "currency": "KES",
+          "priceNote": ""
+        }
+      ]
+    },
+    {
+      "id": "secure",
+      "name": "Transform — Cybersecurity & Infrastructure",
+      "intro": "Transform your security posture through authorised security reviews, penetration testing, red-team engagements and server hardening. Testing is performed only with the system owner's permission. Published prices are starting points; services without a listed amount are quoted after scoping.",
+      "cards": [
+        {
+          "id": "server-hardening",
+          "title": "Server Hardening",
+          "description": "Improve server security through configuration reviews, secure service settings, access controls, updates and practical hardening measures.",
+          "price": "",
+          "currency": "KES",
+          "priceNote": "Custom quote"
+        },
+        {
+          "id": "red-team-engagement",
+          "title": "Red Team Engagement",
+          "description": "An authorised, scoped security exercise that simulates realistic attack paths to assess detection, response and defensive readiness.",
+          "price": "40000",
+          "currency": "KES",
+          "priceNote": ""
+        },
+        {
+          "id": "web-penetration-testing",
+          "title": "Web Penetration Testing",
+          "description": "Authorised testing of a website or web application to identify and validate security weaknesses, followed by actionable findings.",
+          "price": "25000",
+          "currency": "KES",
+          "priceNote": ""
+        },
+        {
+          "id": "infrastructure-penetration-testing",
+          "title": "Infrastructure Penetration Testing",
+          "description": "Authorised assessment of network, server and infrastructure security to identify exploitable weaknesses and recommend remediation.",
+          "price": "25000",
+          "currency": "KES",
+          "priceNote": ""
+        },
+        {
+          "id": "web-security-review",
+          "title": "Web Security Review",
+          "description": "A focused review of website security, configuration and common exposure risks, with practical recommendations for improvement.",
+          "price": "10000",
+          "currency": "KES",
+          "priceNote": ""
+        }
+      ]
+    }
   ]
 }
