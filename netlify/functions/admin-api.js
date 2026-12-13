@@ -1,5 +1,14 @@
 const crypto = require("node:crypto");
 
+async function adminStore() {
+  const { getStore } = await import("@netlify/blobs");
+  return getStore("charisi-admin");
+}
+async function storedAdmin() {
+  const store = await adminStore();
+  return store.get("account", { type: "json", consistency: "strong" });
+}
+
 const ALLOWED_FILES = new Set([
   "index.html",
   "pricing.json", "site-content.json", "services.html", "work.html", "contact.html", "about.html", "faq.html"
@@ -17,7 +26,7 @@ function cookieValue(event, name) {
   const part = raw.split(";").map(x => x.trim()).find(x => x.startsWith(name + "="));
   return part ? decodeURIComponent(part.slice(name.length + 1)) : "";
 }
-function validSession(event) {
+async function validSession(event) {
   const token = cookieValue(event, "creo_admin_session");
   const [payload, signature] = token.split(".");
   if (!payload || !signature || !process.env.ADMIN_SESSION_SECRET) return false;
@@ -27,7 +36,9 @@ function validSession(event) {
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
   try {
     const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    return data.exp > Date.now() && data.user === process.env.ADMIN_USERNAME;
+    const admin = await storedAdmin();
+    const activeUsername = admin?.username || process.env.ADMIN_USERNAME;
+    return data.exp > Date.now() && !!activeUsername && data.user === activeUsername;
   } catch (_) { return false; }
 }
 function verifyPassword(password) {
@@ -92,7 +103,7 @@ exports.handler = async (event) => {
     return response(200, { ok: true }, { "Set-Cookie": "creo_admin_session=; HttpOnly; Secure; SameSite=Strict; Path=/.netlify/functions/admin-api; Max-Age=0" });
   }
 
-  if (!validSession(event)) return response(401, { error: "Your session has expired. Please sign in again." });
+  if (!(await validSession(event))) return response(401, { error: "Your session has expired. Please sign in again." });
 
   try {
     if (body.action === "upload-image") {
