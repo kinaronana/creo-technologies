@@ -5,3 +5,100 @@
 .scroll-indicator.is-hidden{opacity:0;pointer-events:none;transform:translate(-50%,8px);}
 @keyframes scroll-indicator-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.scroll-indicator-arrow{animation:none}}
+
+
+/* Charisi Labs — pastel glassmorphism system */
+:root{
+  --glass-white:rgba(255,255,255,.48);
+  --glass-strong:rgba(255,255,255,.68);
+  --glass-line:rgba(255,255,255,.72);
+  --glass-shadow:0 18px 50px rgba(34,54,83,.13);
+  --glass-blur:blur(22px) saturate(145%);
+}
+html{background:#f6f1ef}
+body{
+  background:
+    radial-gradient(ellipse at 9% 12%,rgba(0,128,135,.62),transparent 30rem),
+    radial-gradient(ellipse at 88% 12%,rgba(231,137,153,.55),transparent 31rem),
+    radial-gradient(ellipse at 82% 78%,rgba(157,143,218,.42),transparent 32rem),
+    radial-gradient(ellipse at 12% 83%,rgba(182,220,231,.55),transparent 30rem),
+    linear-gradient(135deg,#f8f3f0 0%,#edf4f5 48%,#f4edfa 100%);
+  background-attachment:fixed;
+  color:#173d3e;
+}
+.site-header{
+  background:rgba(255,255,255,.58);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  border-bottom:1px solid rgba(255,255,255,.7);
+  box-shadow:0 8px 30px rgba(35,59,76,.06);
+}
+.nav-links{gap:26px}
+.nav-links a:not(.button){padding:9px 12px;border-radius:22px;transition:background .2s ease,color .2s ease}
+.nav-links a:not(.button):hover{background:rgba(255,255,255,.55);color:var(--teal)}
+.button{
+  border:1px solid rgba(255,255,255,.62);
+  border-radius:999px;
+  background:linear-gradient(115deg,#087f80,#19aaa8 55%,#e989a0);
+  box-shadow:0 9px 22px rgba(8,127,128,.2),inset 0 1px rgba(255,255,255,.35);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.button:hover{background:linear-gradient(115deg,#06676b,#149b9b 55%,#df7f99);transform:translateY(-2px);box-shadow:0 13px 28px rgba(8,127,128,.25)}
+.hero,.newhero,.service-intro,.simple,.workhead{position:relative}
+.hero-art{
+  border:1px solid var(--glass-line);
+  border-radius:34px;
+  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.08));
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-shadow),inset 0 1px rgba(255,255,255,.8);
+}
+.float-card,.pillar,.service-card,.card,.detail-card,.project,.contact-form,.offer,.work-cta,.about-visual{
+  background:var(--glass-white);
+  border:1px solid var(--glass-line);
+  border-radius:22px;
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-shadow),inset 0 1px rgba(255,255,255,.72);
+}
+.float-card{background:rgba(255,255,255,.48);box-shadow:0 12px 35px rgba(20,54,70,.12),inset 0 1px rgba(255,255,255,.8)}
+.trust{background:rgba(5,83,87,.78);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-block:1px solid rgba(255,255,255,.2)}
+.section{background:transparent}
+.services,.faq,.contact{background:rgba(255,255,255,.16)}
+.pillar,.service-card,.card,.detail-card,.project,.contact-form,.offer,.work-cta,.about-visual{
+  background:rgba(255,255,255,.43);
+}
+.pillar:hover,.service-card:hover,.card:hover,.project:hover{
+  transform:translateY(-5px);
+  border-color:rgba(233,137,153,.72);
+  box-shadow:0 22px 48px rgba(34,54,83,.17),inset 0 1px rgba(255,255,255,.85);
+}
+.service-card.featured{background:linear-gradient(145deg,rgba(5,92,96,.88),rgba(8,127,128,.68));border-color:rgba(255,255,255,.55)}
+.service-card.featured h3{color:#fff}
+.band,.process{
+  background:linear-gradient(115deg,rgba(5,88,94,.88),rgba(8,127,128,.78) 58%,rgba(207,119,153,.78));
+  border-block:1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+}
+.service-hero{background:linear-gradient(120deg,rgba(221,243,243,.46),rgba(255,255,255,.24) 54%,rgba(255,226,231,.45))}
+.service-visual{border-radius:30px;background:linear-gradient(145deg,rgba(0,117,124,.84),rgba(28,173,170,.62) 52%,rgba(233,137,153,.72));border:1px solid rgba(255,255,255,.68);box-shadow:var(--glass-shadow),inset 0 1px rgba(255,255,255,.5)}
+.detail-card{border-top:1px solid var(--glass-line)}
+.contact-form input,.contact-form select,.contact-form textarea{
+  border:1px solid rgba(255,255,255,.85);
+  border-radius:13px;
+  background:rgba(255,255,255,.55);
+  box-shadow:inset 0 2px 6px rgba(39,70,83,.04);
+}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid rgba(8,127,128,.28);border-color:rgba(8,127,128,.5)}
+.service-price{background:rgba(255,255,255,.42);border:1px solid var(--glass-line);border-left:4px solid var(--pink);border-radius:18px;backdrop-filter:var(--glass-blur)}
+.work-cta{background:linear-gradient(135deg,rgba(255,255,255,.58),rgba(230,239,250,.34),rgba(255,226,231,.4))}
+.work-cta .button-outline{background:rgba(255,255,255,.35);backdrop-filter:var(--glass-blur)}
+.footer{background:rgba(255,255,255,.28);border-top:1px solid rgba(255,255,255,.6);backdrop-filter:var(--glass-blur)}
+.menu-toggle{color:var(--deep)}
+.scroll-indicator{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.8);backdrop-filter:var(--glass-blur)}
+@media(max-width:680px){
+  .nav-links{background:rgba(247,245,245,.88);backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--glass-line)}
+  .hero-art{border-radius:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  .button,.pillar,.service-card,.card,.project{transition:none}
+}
