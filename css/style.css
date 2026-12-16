@@ -127,3 +127,34 @@ body{
   border:0;
   box-shadow:none;
 }
+
+
+/* Final logo transparency and seamless header/page transitions */
+.brand-logo,
+.footer-logo,
+.art-core img,
+.service-visual img{
+  mix-blend-mode:multiply;
+  background:transparent!important;
+}
+.site-header{
+  border:0!important;
+  box-shadow:none!important;
+  background:rgba(255,255,255,.28)!important;
+}
+.newhero,
+.service-hero,
+.service-intro,
+.workhead,
+.simple{
+  border:0!important;
+  box-shadow:none!important;
+}
+.pillars,
+.detail-card,
+.group{
+  border-top:0!important;
+}
+main>section:first-child{
+  border-top:0!important;
+}
