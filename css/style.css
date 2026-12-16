@@ -102,3 +102,28 @@ body{
 @media(prefers-reduced-motion:reduce){
   .button,.pillar,.service-card,.card,.project{transition:none}
 }
+
+
+/* Logo integration and seamless page transitions */
+.brand-logo,
+.footer-logo,
+.art-core img,
+.service-visual img{
+  background:transparent;
+  mix-blend-mode:multiply;
+}
+.site-header{
+  border-bottom:0;
+}
+.pillars,
+.group,
+.detail-card{
+  border-top:0;
+}
+.newhero,
+.service-intro,
+.workhead,
+.simple{
+  border:0;
+  box-shadow:none;
+}
