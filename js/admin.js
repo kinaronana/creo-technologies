@@ -1,7 +1,7 @@
 (()=> {
 const $=id=>document.getElementById(id);
 let pricing={},pricingSha="",siteContent={},contentSha="";
-async function api(action,extra={}){const r=await fetch("/.netlify/functions/admin-api",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...extra})});const d=await r.json().catch(()=>({error:"Unexpected response"}));if(!r.ok)throw Error(d.error||"Request failed");return d}
+async function api(action,extra={}){const r=await fetch("/api/admin",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...extra})});const d=await r.json().catch(()=>({error:"Unexpected response"}));if(!r.ok)throw Error(d.error||"Request failed");return d}
 function status(id,msg,kind=""){const e=$(id);e.textContent=msg;e.className="status "+kind}
 function field(label,value,oninput,type="text",multiline=false){const w=document.createElement("label");w.className="edit-field";w.textContent=label;const i=document.createElement(multiline?"textarea":"input");if(!multiline)i.type=type;i.value=value??"";if(multiline){i.rows=3;i.style.cssText="width:100%;padding:11px;border:1px solid var(--line);border-radius:6px;font:14px 'DM Sans';resize:vertical"}i.addEventListener("input",()=>oninput(i.value));w.append(i);return w}
 function setPath(obj,path,value){const keys=path.split(".");let cur=obj;for(let i=0;i<keys.length-1;i++)cur=cur[keys[i]];cur[keys.at(-1)]=value}
